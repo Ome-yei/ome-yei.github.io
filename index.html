@@ -7,29 +7,34 @@
     <meta name="author" content="Alegria" />
     <meta property="og:title" content="Alegria" />
 
-    <title>Ome-yei</title>
+    <title>Ome-yei · Dashboard</title>
 
     <link rel="stylesheet" href="reset.css" />
+    <link rel="stylesheet" href="dashboard.css" />
+    <script src="apps.js" defer></script>
     <script src="script.js" defer></script>
   </head>
 
   <body>
-    <ul>
-      <li><a href="./pages/construction/index.html">🏗️ J&L Construction</a></li>
-      <li>
-        <a href="./pages/image_slider/index.html"
-          >🖼️ Hero Section Image Slider</a
-        >
-      </li>
-      <li>
-        <a href="./pages/projects_card/index.html">🃏 Projects Card</a>
-      </li>
-      <li>
-        <a href="./pages/images/index.html">⏲️Loading images</a>
-      </li>
-      <li>
-        <a href="./pages/form/index.html">📄Form</a>
-      </li>
-    </ul>
+    <div class="shell">
+      <header class="top">
+        <div>
+          <p class="eyebrow">Ome-yei</p>
+          <h1 id="greeting">Dashboard</h1>
+        </div>
+        <label class="search">
+          <span class="visually-hidden">Search apps</span>
+          <input
+            id="search"
+            type="search"
+            placeholder="Search apps…  ( / )"
+            autocomplete="off"
+          />
+        </label>
+      </header>
+
+      <main id="sections"></main>
+      <p id="empty" class="empty" hidden>No apps match that search.</p>
+    </div>
   </body>
 </html>
