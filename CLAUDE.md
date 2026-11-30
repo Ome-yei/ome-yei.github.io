@@ -52,6 +52,19 @@ Rules:
 },
 ```
 
+## Adding a project from another repo
+
+Projects in their own GitHub repos are **linked, not copied**. Each `Ome-yei/<repo>` with GitHub Pages turned on is served at `https://ome-yei.github.io/<repo>/`.
+
+1. Confirm Pages is on and the site is live:
+   ```bash
+   gh api repos/Ome-yei/<repo>/pages -q .html_url
+   curl -s -o /dev/null -w '%{http_code}\n' https://ome-yei.github.io/<repo>/   # expect 200
+   ```
+   If Pages is off, ask the user to turn it on (repo Settings → Pages) instead of changing that repo's settings yourself.
+2. Add an app entry whose `href` is the **full URL** (e.g. `"https://ome-yei.github.io/budget-tracker/"`), either in an existing section or in a new one.
+3. Updates to that project deploy from its own repo; this repo only needs changing if the URL, name, or description changes.
+
 ## Rules
 
 - Don't move or rename existing folders in `pages/`. They are live URLs on GitHub Pages.
@@ -62,6 +75,7 @@ Rules:
 
 1. Confirm every `href` in `apps.js` points to a file that exists:
    ```bash
-   node -e "eval(require('fs').readFileSync('apps.js','utf8')+';global.S=SECTIONS');S.forEach(s=>s.apps.forEach(a=>console.log(require('fs').existsSync(a.href)?'ok     ':'MISSING',a.href)))"
+   node -e "eval(require('fs').readFileSync('apps.js','utf8')+';global.S=SECTIONS');S.forEach(s=>s.apps.forEach(a=>console.log(/^https?:/.test(a.href)?'url    ':require('fs').existsSync(a.href)?'ok     ':'MISSING',a.href)))"
    ```
+   Lines marked `url` are external links; check those with `curl` as shown above.
 2. Open `index.html` in a browser (or VS Code Live Server, port 5501). Check that the new section card shows on home, that clicking it lists its apps, that "← All sections" returns home, and that search finds the new apps.

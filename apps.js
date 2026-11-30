@@ -45,4 +45,18 @@ const SECTIONS = [
       },
     ],
   },
+  {
+    id: "personal",
+    title: "Personal",
+    icon: "🏠",
+    description: "Tools for everyday life",
+    apps: [
+      {
+        name: "Budget Tracker",
+        icon: "💰",
+        href: "https://ome-yei.github.io/budget-tracker/",
+        description: "Personal monthly budget tracker",
+      },
+    ],
+  },
 ];
